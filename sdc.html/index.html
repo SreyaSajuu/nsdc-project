@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html ng-app="movieApp">
+<head>
+    <title>Movie List</title>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js"></script>
+</head>
+
+
+<body ng-controller="MovieController">
+
+<div class="navbar">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+</div>
+
+<h2>Movie Management System</h2>
+
+<input type="text" placeholder="Movie Name" ng-model="movie.title">
+<input type="text" placeholder="Genre" ng-model="movie.genre">
+
+<button ng-click="addMovie()" ng-show="!editMode">Add</button>
+<button ng-click="updateMovie()" ng-show="editMode">Update</button>
+
+<br><br>
+
+<input type="text" placeholder="Search Movie" ng-model="searchText">
+
+<table>
+    <tr>
+        <th>No</th>
+        <th>Movie</th>
+        <th>Genre</th>
+        <th>Action</th>
+    </tr>
+
+    <tr ng-repeat="m in movies | filter:searchText">
+        <td>{{$index+1}}</td>
+        <td>{{m.title}}</td>
+        <td>{{m.genre}}</td>
+        <td>
+            <button ng-click="editMovie($index)">Edit</button>
+            <button ng-click="deleteMovie($index)">Delete</button>
+        </td>
+    </tr>
+</table>
+</body>
+</html>
